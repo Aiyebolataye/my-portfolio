@@ -3,9 +3,13 @@ import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Bug,
+  Code2,
   Mail,
   MapPin,
   Phone,
+  Search,
+  ShieldCheck,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceList } from "@/components/experience-list";
@@ -15,16 +19,18 @@ import { SectionHeading } from "@/components/section-heading";
 import { ViewTracker } from "@/components/view-tracker";
 import { getExperience, getProfile, getProjects, getSkills } from "@/lib/data";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const [profile, projects, experience, skills] = await Promise.all([
-    getProfile().catch(() => undefined as any),
-    getProjects().catch(() => [] as any),
-    getExperience().catch(() => [] as any),
-    getSkills().catch(() => [] as any),
+    getProfile(),
+    getProjects(),
+    getExperience(),
+    getSkills(),
   ]);
 
-  const skillGroups = ((skills as any[]) || []).reduce(
-    (groups: Record<string, string[]>, skill: any) => {
+  const skillGroups = skills.reduce<Record<string, string[]>>(
+    (groups, skill) => {
       const category = skill.category || "Other";
       groups[category] = groups[category] ?? [];
       groups[category].push(skill.name);
@@ -32,6 +38,10 @@ export default async function HomePage() {
     },
     {}
   );
+
+  const liveProjectCount = projects.filter(
+    (project) => project.status === "live"
+  ).length;
 
   return (
     <>
@@ -88,6 +98,7 @@ export default async function HomePage() {
                 href={profile.resume_url}
                 target="_blank"
                 rel="noreferrer"
+                download
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-3 text-[13px] font-medium text-muted transition-colors duration-200 hover:text-ink"
               >
                 Download CV
@@ -98,11 +109,9 @@ export default async function HomePage() {
         </div>
 
         <div className="relative border-t border-line">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-line px-5 sm:grid-cols-4 sm:px-8">
-            <Stat value={String(projects.length).padStart(2, "0")} label="Products built" />
-            <Stat value={String(experience.length).padStart(2, "0")} label="Roles held" />
-            <Stat value="02" label="IT internships" />
-            <Stat value="NG" label="Based in Abuja" />
+          <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-line px-5 sm:grid-cols-2 sm:px-8">
+            <Stat value="B.Sc Computer Science and Information Technology" label="Education" />
+            <Stat value="Veritas University" label="Institution" />
           </div>
         </div>
       </section>
@@ -115,13 +124,13 @@ export default async function HomePage() {
           <SectionHeading
             index="01"
             label="Selected work"
-            title="Products I designed, built, and shipped."
-            description="Live products, private client work, and systems in progress. Open any project for the full story and media."
+            title="Products I have designed and built."
+            description="A mix of live deployments, independent products, and systems in active development. Open any project for the full story and stack."
           />
         </Reveal>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {((projects as any[]) || []).map((project: any, index: number) => (
+          {projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 60}>
               <ProjectCard project={project} />
             </Reveal>
@@ -143,7 +152,7 @@ export default async function HomePage() {
                 index="02"
                 label="Experience"
                 title="Where I have done the work."
-                description="From IT support in government offices to owning a corporate learning platform and a portfolio of products."
+                description="From IT support in government offices to building a corporate learning platform and independent software products."
               />
             </Reveal>
             <Reveal delay={80}>
@@ -151,6 +160,72 @@ export default async function HomePage() {
             </Reveal>
           </div>
         </div>
+      </section>
+
+      <section
+        id="ai-workflow"
+        className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28"
+      >
+        <Reveal>
+          <SectionHeading
+            index="03"
+            label="AI-enabled workflow"
+            title="AI helps me move faster. I stay responsible for the engineering."
+            description="I use AI as a force multiplier for speed and accuracy, not as a substitute for judgment. The goal is better software, shipped sooner, with decisions I can stand behind."
+          />
+        </Reveal>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {[
+            {
+              icon: Search,
+              title: "Research and planning",
+              text: "I use AI to explore approaches, compare tradeoffs, and break product problems into clear implementation steps before I commit to a direction.",
+            },
+            {
+              icon: Code2,
+              title: "Build and refactor",
+              text: "I use tools like ChatGPT, Claude, and opencode to scaffold features, generate options, and refactor code faster while keeping the architecture consistent.",
+            },
+            {
+              icon: Bug,
+              title: "Debug and review",
+              text: "AI helps me inspect errors, test edge cases, and spot gaps quickly. I still verify fixes, read the code, and make sure the solution actually fits the system.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Quality and ownership",
+              text: "Final decisions on architecture, security, data handling, and user experience stay with me. AI improves my throughput; accountability stays human.",
+            },
+          ].map((item, index) => (
+            <Reveal key={item.title} delay={index * 60}>
+              <div className="h-full rounded-2xl border border-line bg-surface p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-2 text-ink">
+                  <item.icon className="h-4.5 w-4.5" strokeWidth={1.8} />
+                </div>
+                <h3 className="mt-5 text-[15px] font-medium tracking-tight text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">
+                  {item.text}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={120}>
+          <div className="mt-6 rounded-2xl border border-line bg-surface-2 px-6 py-5">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-muted">
+              What this means for teams
+            </p>
+            <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-ink/85">
+              Faster delivery, clearer iteration, and fewer wasted cycles. I can
+              move from idea to working product quickly, while keeping code
+              review, testing, and product judgment in the loop.
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       <section
@@ -180,9 +255,9 @@ export default async function HomePage() {
 
           <Reveal delay={60}>
             <SectionHeading
-              index="03"
+              index="04"
               label="About"
-              title="Engineer first, product owner always."
+              title="Engineer and product builder."
             />
             <div className="prose-editorial mt-6 max-w-xl text-[14.5px] leading-relaxed text-muted">
               {(profile?.bio ?? "").split("\n").map((paragraph: string, index: number) => (
@@ -217,7 +292,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-6xl scroll-mt-24 gap-12 px-5 py-20 sm:px-8 sm:py-28 md:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <SectionHeading
-              index="04"
+              index="05"
               label="Contact"
               title="Have a product to ship?"
               description="Tell me what you are building and where it is stuck. I reply to every serious message."

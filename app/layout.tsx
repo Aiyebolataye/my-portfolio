@@ -21,35 +21,41 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Aiyebola Taye — Full-Stack Engineer",
+    default: "Aiyebola Taye — Software Engineer & Product Builder",
     template: "%s — Aiyebola Taye",
   },
   description:
-    "Full-stack engineer in Abuja, Nigeria. I build production web and mobile products with Next.js, TypeScript, PostgreSQL, and Flutter.",
+    "Software engineer and product builder in Abuja, Nigeria. I ship web, mobile, and backend products with an AI-enabled workflow across Flutter, Next.js, TypeScript, NestJS, PostgreSQL, and Firebase.",
   keywords: [
     "Aiyebola Taye",
+    "software engineer",
+    "product builder",
     "full-stack engineer",
     "backend engineer",
     "Nigeria developer",
     "Next.js",
     "TypeScript",
+    "NestJS",
     "PostgreSQL",
     "Flutter",
+    "Firebase",
+    "AI-enabled workflow",
+    "AI-assisted development",
   ],
   authors: [{ name: "Aiyebola Taye", url: "https://github.com/Aiyebolataye" }],
   openGraph: {
-    title: "Aiyebola Taye — Full-Stack Engineer",
+    title: "Aiyebola Taye — Software Engineer & Product Builder",
     description:
-      "I build production web and mobile products with Next.js, TypeScript, PostgreSQL, and Flutter.",
+      "Software engineer and product builder shipping web, mobile, and backend systems with an AI-enabled workflow.",
     url: siteUrl,
     siteName: "Aiyebola Taye",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aiyebola Taye — Full-Stack Engineer",
+    title: "Aiyebola Taye — Software Engineer & Product Builder",
     description:
-      "I build production web and mobile products with Next.js, TypeScript, PostgreSQL, and Flutter.",
+      "Software engineer and product builder shipping web, mobile, and backend systems with an AI-enabled workflow.",
   },
   robots: { index: true, follow: true },
 };
