@@ -43,14 +43,11 @@ export function SiteFooter({ profile }: { profile: Profile }) {
           <Link href="/#work" className="cursor-pointer transition-colors hover:text-ink">
             Work
           </Link>
-          <Link href="/login" className="cursor-pointer transition-colors hover:text-ink">
-            Admin
-          </Link>
         </div>
       </div>
       <div className="mx-auto max-w-6xl border-t border-line px-5 py-5 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          © {currentYear} {profile.full_name} · Built with Next.js and Supabase
+          © {currentYear} {profile.full_name}
         </p>
       </div>
     </footer>
