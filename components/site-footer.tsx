@@ -9,10 +9,13 @@ export function SiteFooter({ profile }: { profile: Profile }) {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-display text-2xl tracking-tight">Let&apos;s build something useful.</p>
+          <p className="font-display text-3xl font-normal tracking-[-0.02em] sm:text-4xl">
+            Let&apos;s build something <span className="italic">useful</span>
+            <span className="text-accent">.</span>
+          </p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
+            className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
           >
             {profile.email}
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -25,7 +28,7 @@ export function SiteFooter({ profile }: { profile: Profile }) {
               href={profile.github_url}
               target="_blank"
               rel="noreferrer"
-              className="cursor-pointer transition-colors hover:text-ink"
+              className="cursor-pointer transition-colors hover:text-accent"
             >
               GitHub
             </Link>
@@ -35,12 +38,12 @@ export function SiteFooter({ profile }: { profile: Profile }) {
               href={profile.linkedin_url}
               target="_blank"
               rel="noreferrer"
-              className="cursor-pointer transition-colors hover:text-ink"
+              className="cursor-pointer transition-colors hover:text-accent"
             >
               LinkedIn
             </Link>
           ) : null}
-          <Link href="/#work" className="cursor-pointer transition-colors hover:text-ink">
+          <Link href="/#work" className="cursor-pointer transition-colors hover:text-accent">
             Work
           </Link>
         </div>

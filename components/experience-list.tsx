@@ -11,23 +11,25 @@ export function ExperienceList({ items }: { items: Experience[] }) {
             index === items.length - 1 ? "border-b" : ""
           }`}
         >
-          <div className="pt-0.5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+          <div className="pt-1">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
               {formatRange(item.start_date, item.end_date, item.current)}
             </p>
           </div>
           <div>
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <h3 className="text-[15px] font-medium tracking-tight">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <h3 className="font-display text-2xl font-normal tracking-[-0.015em] text-ink">
                 {item.role}
               </h3>
-              <span className="text-[13px] text-muted">· {item.company}</span>
+              <span className="text-[14px] text-muted">{"\u00b7"} {item.company}</span>
             </div>
             {item.location ? (
-              <p className="mt-0.5 text-[12.5px] text-muted">{item.location}</p>
+              <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                {item.location}
+              </p>
             ) : null}
             {item.description ? (
-              <p className="mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-muted">
+              <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-muted">
                 {item.description}
               </p>
             ) : null}

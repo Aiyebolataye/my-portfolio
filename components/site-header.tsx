@@ -36,24 +36,20 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-3 top-3 z-50 sm:inset-x-4 sm:top-4">
+    <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`mx-auto max-w-6xl rounded-2xl border border-line bg-surface/80 backdrop-blur-xl transition-shadow duration-300 ${
-          scrolled ? "shadow-[0_10px_40px_-24px_rgba(0,0,0,0.35)]" : ""
+        className={`border-b backdrop-blur-md transition-colors duration-300 ${
+          scrolled
+            ? "border-line bg-canvas/95"
+            : "border-line/70 bg-canvas/85"
         }`}
       >
-        <div className="flex h-14 items-center justify-between gap-3 px-3 sm:px-4">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link
             href="/"
-            className="flex cursor-pointer items-center gap-2.5 rounded-lg pr-2"
-            aria-label="Aiyebola Taye — home"
+            className="cursor-pointer font-display text-[23px] font-medium tracking-[-0.02em] text-ink"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink font-mono text-[11px] font-medium tracking-tight text-canvas">
-              AT
-            </span>
-            <span className="hidden text-[13px] font-medium tracking-tight sm:block">
-              Aiyebola Taye
-            </span>
+            Aiyebola Taye<span className="text-accent">.</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
@@ -61,7 +57,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="cursor-pointer rounded-full px-3 py-1.5 text-[13px] text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
+                className="cursor-pointer rounded-md px-3 py-1.5 text-[13px] font-medium text-muted transition-colors duration-200 hover:text-accent"
               >
                 {link.label}
               </Link>
@@ -72,7 +68,7 @@ export function SiteHeader() {
             <ThemeToggle />
             <Link
               href="/#contact"
-              className="hidden cursor-pointer rounded-full bg-ink px-4 py-2 text-[12.5px] font-medium text-canvas transition-opacity duration-200 hover:opacity-85 sm:block"
+              className="hidden cursor-pointer rounded-full bg-accent px-4 py-2 text-[12.5px] font-medium text-accent-ink transition-opacity duration-200 hover:opacity-90 sm:block"
             >
               Start a conversation
             </Link>
@@ -81,7 +77,7 @@ export function SiteHeader() {
               onClick={() => setOpen((value) => !value)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-line text-ink md:hidden"
+              className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent/40 md:hidden"
             >
               {open ? (
                 <X className="h-4 w-4" strokeWidth={1.8} />
@@ -91,31 +87,34 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-
-        {open ? (
-          <div className="border-t border-line px-3 pb-3 pt-2 md:hidden">
-            <nav className="flex flex-col" aria-label="Mobile">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="cursor-pointer rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-ink"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                href="/#contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 cursor-pointer rounded-lg bg-ink px-3 py-2.5 text-center text-sm font-medium text-canvas"
-              >
-                Start a conversation
-              </Link>
-            </nav>
-          </div>
-        ) : null}
       </div>
+
+      {open ? (
+        <div className="border-b border-line bg-canvas md:hidden">
+          <nav
+            className="mx-auto flex max-w-6xl flex-col px-5 py-3 sm:px-8"
+            aria-label="Mobile"
+          >
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="cursor-pointer border-b border-line/60 py-3 text-sm font-medium text-ink transition-colors last:border-b-0 hover:text-accent"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/#contact"
+              onClick={() => setOpen(false)}
+              className="mt-3 cursor-pointer rounded-full bg-accent px-4 py-2.5 text-center text-sm font-medium text-accent-ink"
+            >
+              Start a conversation
+            </Link>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

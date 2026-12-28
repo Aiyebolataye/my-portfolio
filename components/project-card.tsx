@@ -30,68 +30,100 @@ export function ProjectVisual({
       className={`relative overflow-hidden bg-surface-2 ${className}`}
       aria-hidden="true"
     >
-      <div className="absolute inset-0 grid-lines opacity-60" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--accent-soft),transparent_58%)]" />
-      <div className="absolute inset-0 flex items-end justify-between p-5 sm:p-6">
-        <span className="font-display text-[clamp(1.6rem,4.4vw,2.9rem)] leading-none tracking-tight text-ink/85">
+      <div className="absolute inset-0 grid-lines opacity-50" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,var(--accent-soft),transparent_65%)]" />
+      <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
+        <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted">
+          <span>Case study</span>
+          <span className="text-accent">
+            {String(project.sort_order).padStart(2, "0")}
+          </span>
+        </div>
+        <span className="font-display text-[clamp(1.8rem,4.5vw,3.2rem)] italic leading-none tracking-[-0.02em] text-ink/85">
           {project.title}
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-          {String(project.sort_order).padStart(2, "0")}
         </span>
       </div>
     </div>
   );
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  index,
+}: {
+  project: Project;
+  index?: number;
+}) {
+  const displayIndex = String(
+    index !== undefined ? index + 1 : project.sort_order
+  ).padStart(2, "0");
+
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-ink/25"
+      className="group flex cursor-pointer flex-col gap-5 py-8 transition-colors duration-200 sm:py-10 md:grid md:grid-cols-[48px_1fr_auto] md:items-start md:gap-8"
     >
-      <ProjectVisual
-        project={project}
-        className="aspect-[16/10] w-full border-b border-line"
-      />
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl tracking-tight">{project.title}</h3>
-          <ArrowUpRight
-            className="mt-1 h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
-            strokeWidth={1.8}
-          />
-        </div>
-        <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-muted">
-          {project.tagline}
-        </p>
+      <span className="pt-1 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        {displayIndex}
+      </span>
 
-        <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          {(project.tech_stack ?? []).slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-line px-2 py-0.5 font-mono text-[10.5px] text-muted"
-            >
-              {tech}
-            </span>
-          ))}
-          {(project.tech_stack?.length ?? 0) > 4 ? (
-            <span className="font-mono text-[10.5px] text-muted">
-              +{(project.tech_stack?.length ?? 0) - 4}
+      <div>
+        <div className="flex flex-wrap items-center gap-3">
+          <StatusBadge status={project.status} />
+          {project.live_url ? (
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
+              {project.live_url.replace(/^https?:\/\//, "")}
             </span>
           ) : null}
         </div>
 
-        <div className="mt-auto flex items-center justify-between pt-5">
-          <StatusBadge status={project.status} />
-          <div className="flex items-center gap-2">
-            {project.repo_url ? (
-              <span className="grid h-7 w-7 place-items-center rounded-full border border-line text-muted">
-                <GitBranch className="h-3.5 w-3.5" strokeWidth={1.8} />
-              </span>
-            ) : null}
-          </div>
+        <h3 className="mt-3 font-display text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ink transition-colors duration-200 group-hover:text-accent sm:text-[2.6rem]">
+          {project.title}
+        </h3>
+        <p className="mt-2.5 max-w-2xl text-[14.5px] leading-relaxed text-muted sm:text-[15px]">
+          {project.tagline}
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-1.5">
+          {(project.tech_stack ?? []).slice(0, 5).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-line bg-surface/60 px-2.5 py-0.5 font-mono text-[10.5px] text-muted"
+            >
+              {tech}
+            </span>
+          ))}
+          {(project.tech_stack?.length ?? 0) > 5 ? (
+            <span className="font-mono text-[10.5px] text-muted">
+              +{(project.tech_stack?.length ?? 0) - 5}
+            </span>
+          ) : null}
+          {project.repo_url ? (
+            <span
+              className="ml-1 inline-flex items-center gap-1 font-mono text-[10.5px] text-muted"
+              title="Source available"
+            >
+              <GitBranch className="h-3 w-3" strokeWidth={1.8} />
+            </span>
+          ) : null}
         </div>
+      </div>
+
+      <div className="flex items-center gap-3 md:pt-1">
+        {project.cover_image_url ? (
+          <div className="relative hidden h-24 w-40 overflow-hidden rounded-md border border-line bg-surface-2 lg:block">
+            <Image
+              src={project.cover_image_url}
+              alt=""
+              fill
+              sizes="160px"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+        <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-ink transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
+          <ArrowUpRight className="h-5 w-5" strokeWidth={1.6} />
+        </span>
       </div>
     </Link>
   );

@@ -14,7 +14,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-medium text-canvas transition-opacity duration-200 hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-[13px] font-medium text-accent-ink transition-opacity duration-200 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -49,7 +49,7 @@ export function ContactForm() {
             name="name"
             required
             autoComplete="name"
-            className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
+            className="w-full rounded-md border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
             placeholder="Your name"
           />
         </div>
@@ -66,7 +66,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
+            className="w-full rounded-md border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
             placeholder="you@company.com"
           />
         </div>
@@ -84,7 +84,7 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
-          className="w-full resize-y rounded-xl border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
+          className="w-full resize-y rounded-md border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
           placeholder="What are you building, and where do you need help?"
         />
       </div>

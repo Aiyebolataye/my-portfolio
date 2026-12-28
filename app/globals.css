@@ -3,28 +3,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --canvas: #f7f7f5;
-  --surface: #ffffff;
-  --surface-2: #f0f0ee;
-  --ink: #0a0a0b;
-  --muted: #5b5b66;
-  --line: #e2e2df;
-  --accent: #2563eb;
+  --canvas: #f6f3ee;
+  --surface: #fffdf9;
+  --surface-2: #efeae1;
+  --ink: #1a1917;
+  --muted: #666158;
+  --line: #e5e0d6;
+  --accent: #c2410c;
   --accent-ink: #ffffff;
-  --accent-soft: #eaf1ff;
-  --danger: #dc2626;
+  --accent-soft: #fbe9df;
+  --danger: #b91c1c;
 }
 
 .dark {
-  --canvas: #08080a;
-  --surface: #101013;
-  --surface-2: #17171b;
-  --ink: #fafafa;
-  --muted: #a1a1aa;
-  --line: #26262b;
-  --accent: #6d9bff;
-  --accent-ink: #05070f;
-  --accent-soft: #131c2e;
+  --canvas: #141311;
+  --surface: #1c1a17;
+  --surface-2: #26231e;
+  --ink: #f3efe8;
+  --muted: #a39d92;
+  --line: #2e2b25;
+  --accent: #f0855b;
+  --accent-ink: #1a120c;
+  --accent-soft: #2b1f19;
   --danger: #f87171;
 }
 
@@ -39,9 +39,9 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
-  --font-display: var(--font-space);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 * {
@@ -56,7 +56,7 @@ html {
 body {
   background-color: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -110,8 +110,13 @@ body {
   background-image:
     linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 20%, transparent 75%);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 10%, transparent 72%);
+}
+
+.font-editorial-italic {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
 }
 
 .prose-editorial p {
