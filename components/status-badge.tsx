@@ -9,6 +9,11 @@ const styles: Record<string, { dot: string; label: string; text: string }> = {
     label: "border-amber-500/25 bg-amber-500/10",
     text: "text-amber-700 dark:text-amber-300",
   },
+  completed: {
+    dot: "bg-sky-500",
+    label: "border-sky-500/25 bg-sky-500/10",
+    text: "text-sky-700 dark:text-sky-300",
+  },
   archived: {
     dot: "bg-zinc-400",
     label: "border-zinc-400/25 bg-zinc-400/10",
@@ -23,7 +28,9 @@ export function StatusBadge({ status }: { status: string }) {
       ? "In development"
       : status === "live"
         ? "Live"
-        : "Archived";
+        : status === "completed"
+          ? "Completed"
+          : "Archived";
 
   return (
     <span

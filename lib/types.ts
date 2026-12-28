@@ -15,7 +15,11 @@ export type Profile = {
   updated_at: string | null;
 };
 
-export type ProjectStatus = "live" | "in-development" | "archived";
+export type ProjectStatus =
+  | "live"
+  | "in-development"
+  | "completed"
+  | "archived";
 
 export type Project = {
   id: string;
