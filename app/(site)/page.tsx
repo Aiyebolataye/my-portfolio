@@ -42,6 +42,7 @@ export default async function HomePage() {
   const liveProjectCount = projects.filter(
     (project) => project.status === "live"
   ).length;
+  const resumeUrl = profile.resume_url || "/Aiyebola_Taye_CV.docx";
 
   return (
     <>
@@ -93,9 +94,9 @@ export default async function HomePage() {
                 Email me
               </a>
             ) : null}
-            {profile.resume_url ? (
+            {resumeUrl ? (
               <a
-                href={profile.resume_url}
+                href={resumeUrl}
                 target="_blank"
                 rel="noreferrer"
                 download
